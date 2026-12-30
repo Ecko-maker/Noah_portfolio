@@ -1,0 +1,7 @@
+desktop.ini
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+
+# MovieLens ratings: download separately, see 07_ML Micro Project/Data/README.md
+u.data

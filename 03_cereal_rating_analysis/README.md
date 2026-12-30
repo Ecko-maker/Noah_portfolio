@@ -1,5 +1,3 @@
-
-```markdown
 # Cereal Rating Analysis | Project 3
 
 **Exploratory Data Analysis & Interactive Power BI Dashboard**
