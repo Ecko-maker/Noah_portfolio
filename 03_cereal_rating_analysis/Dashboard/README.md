@@ -3,7 +3,6 @@
 
 ### **. README for Power BI Dashboard**
 
-```markdown
 # Cereal Rating Analysis - Power BI Dashboard
 
 **Interactive Business Intelligence Dashboard**  

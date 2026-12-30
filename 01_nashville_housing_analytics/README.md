@@ -66,7 +66,7 @@ See [`reports/README_Portfolio.md`](reports/README_Portfolio.md) for the full wr
 ## 📝 How to Run
 
 ```bash
-pip install duckdb pandas openpyxl matplotlib seaborn pyarrow jupyter
+pip install duckdb==1.5.4 pandas openpyxl matplotlib seaborn pyarrow jupyter
 
 jupyter notebook
 # 1. Open notebooks/01_data_cleaning.ipynb  → produces data/processed/*

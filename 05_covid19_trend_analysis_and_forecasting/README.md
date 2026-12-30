@@ -1,39 +1,59 @@
-# 📂 reports
+# 🦠 COVID-19 Trend Analysis and Forecasting
 
-Written summary reports for the COVID-19 Analysis & Forecasting project.
+![SQL Server](https://img.shields.io/badge/SQL%20Server-Exploration-CC2927)
+![Python](https://img.shields.io/badge/Python-Forecasting-3776AB?logo=python&logoColor=white)
+![Tableau](https://img.shields.io/badge/Tableau-Dashboard-E97627)
+
+Two looks at the pandemic: **SQL and Tableau** to compare countries and continents, and **Python** to forecast daily cases worldwide.
+
+![COVID-19 Tableau dashboard](visuals/Dashboard%201.png)
+
+## Results
+
+### Global picture (SQL and Tableau, to April 2021)
+
+- 150.6 million confirmed cases, of which **2.11%** were fatal
+- Europe had the most recorded deaths (about 1.02 million), then North America (about 848,000)
+
+### Forecasting daily cases (Python, to March 2023)
+
+Models were trained on 903 days and tested on the next 226, in time order. The bar to beat was a simple rule: *today will match the same day last week*.
+
+| Model | R² | RMSE | MAPE |
+| --- | ---: | ---: | ---: |
+| **Linear regression** | **0.869** | **98,967** | **16.1%** |
+| Random forest | 0.862 | 101,554 | 21.0% |
+| Same day last week (baseline) | 0.834 | 111,325 | 18.2% |
+
+- **The simplest model won.** Linear regression cut RMSE by 11% against the baseline and beat every tree model.
+- **Reporting follows a weekly cycle.** Weekend counts average about a third lower than weekdays.
+- **These are one-day-ahead forecasts.** Each prediction uses actual cases up to the day before, so accuracy further ahead would be lower.
+
+## Explore the project
+
+| Folder | Contents |
+| --- | --- |
+| [`queries/`](queries/) | SQL for exploration, vaccination progress and Tableau |
+| [`notebooks/`](notebooks/) | Exploration, feature engineering and seven models |
+| [`visuals/`](visuals/) | Tableau workbook and dashboard images |
+| [`data/`](data/) | Source files and descriptions |
+
+**Skills shown:** joins, CTEs, temp tables, window functions and views in SQL; time-series features, time-ordered testing and baselines in Python; dashboard design in Tableau.
+
+## Run it
+
+```bash
+cd 05_covid19_trend_analysis_and_forecasting/notebooks
+pip install -r requirements.txt
+jupyter notebook   # run 01, then 02, then 03
+```
+
+For the SQL track, follow the setup steps in [`queries/README.md`](queries/README.md). To view the dashboard, open `visuals/Covid Dashboard.twbx` in Tableau.
+
+## Limitations
+
+Case counts depend on how much each country tested and reported, so differences between countries are not only differences in spread.
 
 ---
 
-## Purpose
-
-This folder holds narrative deliverables — executive summaries, findings write-ups, and methodology notes — that make the project accessible to non-technical stakeholders alongside the notebooks and dashboard.
-
----
-
-## Suggested Files to Add
-
-| File | Audience | Content |
-|------|---------|---------|
-| `executive_summary.md` | Non-technical | 1-page findings summary with key numbers |
-| `sql_findings.md` | Analysts | Summary of every SQL query's key output |
-| `forecasting_report.md` | Technical | Model selection rationale and performance comparison |
-
----
-
-## Key Numbers to Include in Any Report
-
-### SQL Track
-- Global case fatality rate: **2.11%**
-- Global total confirmed cases: **150,574,977**
-- Highest death continent: **Europe (~1,000,000 deaths)**
-- Highest infection rate country: varies by wave — see Tableau dashboard
-- Vaccination view created: `dbo.PercentPopulationVaccinated`
-
-### Python Track
-- Dataset: **1,143 days** of global daily new cases (Jan 2020 – Mar 2023)
-- Train set: **~917 days** · Test set: **226 days** (chronological 80/20 split)
-- Best model: **Linear Regression** — R² = 0.869, RMSE = 98,967, MAPE = 16.1%
-- Seasonal-naive baseline: R² = 0.834, RMSE = 111,325
-- Naive baseline: R² = −7.27 (collapses — cannot handle wave surges)
-- Dominant signal: **weekly reporting cycle** captured by `lag_7` and `dayofweek`
-- Top features: `lag_1`, `lag_7`, `rollmean_7`, `dayofweek`
+**Noah Asgodom** · [LinkedIn](https://www.linkedin.com/in/noah-nta) · [Back to portfolio](../README.md)
