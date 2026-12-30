@@ -19,7 +19,7 @@ These are full applications, each in its own repository.
 
 ### [Kestrel: a personal AI agent that asks before it acts](https://github.com/Ecko-maker/kestrel)
 
-Kestrel plans, uses tools and works through multi-step tasks. Risky actions, such as sending an email, wait for a person's approval, and that rule is enforced in code, not in the prompt.
+Kestrel plans, uses tools and works through multi-step tasks. Risky actions, such as sending a message, wait for a person's approval, and that rule is enforced in code, not in the prompt. Email sending is simulated for now.
 
 - **Capable:** completed 92% of 100 benchmark tasks.
 - **Safer:** in a worst-case test where the model always obeys injected instructions, successful attacks fell from 13 of 29 to 0 with a careful user.
