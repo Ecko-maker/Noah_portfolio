@@ -1,8 +1,8 @@
-pandas
-numpy
-matplotlib
-seaborn
-scipy
-scikit-learn
-openpyxl
 jupyter
+matplotlib
+numpy
+openpyxl
+pandas
+scikit-learn
+scipy
+seaborn

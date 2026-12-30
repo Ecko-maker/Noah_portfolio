@@ -3,5 +3,5 @@ desktop.ini
 __pycache__/
 .ipynb_checkpoints/
 
-# MovieLens ratings: download separately, see 07_ML Micro Project/Data/README.md
+# MovieLens ratings: download separately, see 07_ml_micro_projects/data/README.md
 u.data

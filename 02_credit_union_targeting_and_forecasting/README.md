@@ -111,8 +111,8 @@ Each run appends a dated accuracy snapshot to the two `*_accuracy_history` table
 ## How to run it on Databricks
 
 1. **Upload the data.** Create a Unity Catalog volume `workspace.default.data` and upload the two CSV files (see *Data* below) so they sit at `/Volumes/workspace/default/data/`.
-2. **Import the notebooks.** Workspace → Import → choose the two files in `notebooks/`.
-3. **Run each notebook** on serverless compute. The first cell installs `statsmodels`; the publish cells create the six Delta tables above.
+2. **Import the notebooks.** Workspace → Import → choose the three files in `notebooks/`.
+3. **Run `NFCU_1` and `NFCU_2`** on serverless compute. The first cell installs `statsmodels`; the publish cells create the six Delta tables above.
 4. **Import the dashboards.** Dashboards → Create → Import dashboard from file → choose each file in `dashboards/`, then publish.
 5. **Run the AI briefing** (`NFCU_3_AI_Monthly_Briefing.py`). It works without Azure (it publishes the template briefing with status `fallback`). To switch on Microsoft Foundry:
    1. In the [Foundry portal](https://ai.azure.com), create a project and deploy a small chat model (for example `gpt-4.1-mini`). Copy the project endpoint (`https://<resource>.services.ai.azure.com/api/projects/<project>`).
@@ -142,3 +142,7 @@ Each run appends a dated accuracy snapshot to the two `*_accuracy_history` table
 - The forecast uses national totals for all credit unions, not a single institution's card portfolio; no model predicted the 2020 shock, which is what the prediction intervals and simulation are for.
 - The AI briefing checker verifies numbers, not reasoning or tone, so a person reviews the briefing before it leaves the team.
 - Models capture association, not causation; measuring a campaign's real effect requires the randomized holdout described above.
+
+---
+
+**Noah Asgodom** · [LinkedIn](https://www.linkedin.com/in/noah-nta) · [noah7nta@gmail.com](mailto:noah7nta@gmail.com) · [Back to portfolio](../README.md)

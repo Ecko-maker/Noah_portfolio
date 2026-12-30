@@ -6,7 +6,7 @@
 
 Two looks at the pandemic: **SQL and Tableau** to compare countries and continents, and **Python** to forecast daily cases worldwide.
 
-![COVID-19 Tableau dashboard](visuals/Dashboard%201.png)
+![Forecast and actual daily cases on the test period](visuals/forecast_vs_actual.png)
 
 ## Results
 
@@ -14,6 +14,9 @@ Two looks at the pandemic: **SQL and Tableau** to compare countries and continen
 
 - 150.6 million confirmed cases, of which **2.11%** were fatal
 - Europe had the most recorded deaths (about 1.02 million), then North America (about 848,000)
+- Andorra had the highest share of its population infected (17.1%)
+
+![COVID-19 Tableau dashboard](visuals/Dashboard%201.png)
 
 ### Forecasting daily cases (Python, to March 2023)
 
@@ -56,4 +59,4 @@ Case counts depend on how much each country tested and reported, so differences 
 
 ---
 
-**Noah Asgodom** · [LinkedIn](https://www.linkedin.com/in/noah-nta) · [Back to portfolio](../README.md)
+**Noah Asgodom** · [LinkedIn](https://www.linkedin.com/in/noah-nta) · [noah7nta@gmail.com](mailto:noah7nta@gmail.com) · [Back to portfolio](../README.md)

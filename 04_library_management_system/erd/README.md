@@ -1,63 +1,74 @@
-# 📂 erd
+# Entity Relationship Diagram
 
-MySQL Workbench Entity Relationship Diagram (ERD) files.
+The final database has seven tables. PK marks a primary key and FK a foreign key.
 
----
+```mermaid
+erDiagram
+    AUTHORS ||--o{ BOOKS : writes
+    GENRES ||--o{ BOOKS : classifies
+    BOOKS ||--o{ LOANS : "is borrowed in"
+    MEMBERS ||--o{ LOANS : takes
+    STAFF ||--o{ LOANS : processes
+    LOANS ||--o{ FINES : "can lead to"
 
-## Files
-
-| File | Description |
-|------|-------------|
-| `Capstone01_Noah_Asgodom.mwb` | Final ERD — complete Star Schema with all 7 tables |
-| `1EER_Diagram.mwb.bak` | Backup of the initial ERD (V1 design) |
-
----
-
-## How to Open
-
-1. Install [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) (free)
-2. Open MySQL Workbench
-3. Go to **File → Open Model**
-4. Select `Capstone01_Noah_Asgodom.mwb`
-
----
-
-## Schema Overview
-
-The ERD follows a **Star Schema** design:
-
+    AUTHORS {
+        int Id PK
+        varchar AuthorName
+        varchar Status
+        varchar Nationality
+    }
+    GENRES {
+        int Id PK
+        varchar Name
+        varchar Description
+        varchar CategoryCode
+    }
+    BOOKS {
+        int Id PK
+        varchar Title
+        varchar Isbn
+        varchar ShelfLocation
+        varchar Language
+        int GenreId FK
+        int AuthorId FK
+        decimal Price
+    }
+    MEMBERS {
+        int Id PK
+        varchar Name
+        varchar Email
+        varchar Phone
+        date MembershipDate
+        varchar MembershipLevel
+        date DateOfBirth
+        varchar City
+    }
+    STAFF {
+        int Id PK
+        varchar Name
+        varchar Role
+        varchar Department
+        date HireDate
+    }
+    LOANS {
+        int Id PK
+        int BookId FK
+        int MemberId FK
+        int StaffId FK
+        date LoanDate
+        date DueDate
+        date ReturnDate
+    }
+    FINES {
+        int Id PK
+        int LoanId FK
+        decimal Amount
+        boolean PaidStatus
+        date IssueDate
+        datetime PaidDate
+    }
 ```
-                    ┌──────────┐
-                    │ Authors  │
-                    └────┬─────┘
-                         │ 1:N
-┌──────────┐       ┌─────▼────┐       ┌──────────┐
-│  Genres  ├──1:N──►   Books  ├──1:N──►  Loans   ◄──1:N──┐
-└──────────┘       └──────────┘       └────┬─────┘        │
-                                           │ 1:1      ┌───┴──────┐
-                                      ┌────▼─────┐    │ Members  │
-                                      │  Fines   │    └──────────┘
-                                      └──────────┘
-                                           │
-                                      ┌────┴─────┐
-                                      │  Staff   │
-                                      └──────────┘
-```
 
-### Table Relationships
+A loan can have more than one fine.
 
-| Relationship | Cardinality | Description |
-|---|---|---|
-| Authors → Books | 1:N | One author can write many books |
-| Genres → Books | 1:N | One genre can classify many books |
-| Members → Loans | 1:N | One member can have many loans |
-| Books → Loans | 1:N | One book can appear in many loans |
-| Staff → Loans | 1:N | One staff member can process many loans |
-| Loans → Fines | 1:1 | Each loan can have at most one fine record |
-
-### Normalisation
-
-The schema is normalised to **Third Normal Form (3NF)**:
-- No partial dependencies (2NF satisfied)
-- No transitive dependencies (3NF satisfied)
-- All non-key attributes depend only on the primary key of their table
+[Back to project](../README.md)

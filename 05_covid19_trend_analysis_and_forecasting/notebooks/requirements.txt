@@ -1,6 +1,6 @@
 jupyter
-pandas
-numpy
 matplotlib
+numpy
+pandas
 scikit-learn
 statsmodels

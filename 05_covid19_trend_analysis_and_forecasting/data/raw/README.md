@@ -10,6 +10,6 @@
 **Good to know**
 
 - The two Excel files include totals for continents and the world. Filter to rows where `continent` is filled in to avoid double counting.
-- `CovidDeaths.xlsx` has no `total_cases` column, which several queries use. Add it as a running total of `new_cases` per location before running them.
+- `CovidDeaths.xlsx` has daily new cases but no running total. [`00_setup.sql`](../../queries/00_setup.sql) adds a `total_cases` column.
 
 [Back to data](../README.md)

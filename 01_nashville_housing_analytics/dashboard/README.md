@@ -21,6 +21,12 @@ The average is about $122,000 above the median because a small number of very ex
 
 > **Reading the yearly trend:** nearly all sales are from 2013 to 2016. The data has none from 2017 or 2018 and only two from 2019, so it can't show what prices did after 2016.
 
-Page-by-page notes and DAX measures: [`README_PowerBI.md`](../visuals/README_PowerBI.md)
+## Measures
+
+```dax
+Total Properties = COUNTROWS(nashville_housing_powerbi)
+Average Sale Price = AVERAGE(nashville_housing_powerbi[SalePrice])
+Median Sale Price = MEDIAN(nashville_housing_powerbi[SalePrice])
+```
 
 [Back to project](../README.md)

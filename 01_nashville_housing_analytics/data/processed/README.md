@@ -12,6 +12,17 @@ All three files hold the same 56,373 cleaned sales.
 
 **Missing values:** owner, assessed value and building details are blank for more than half of the sales, as in the source. Sale price, date and property address are complete.
 
-Full column list and cleaning rules: [`README_processed.md`](README_processed.md)
+## Columns
+
+| Column | Meaning |
+| --- | --- |
+| `UniqueID`, `ParcelID`, `LegalReference` | Row ID, tax parcel and deed reference |
+| `SaleDate`, `SalePrice` | Date and price of the sale |
+| `SoldAsVacant` | Yes or No |
+| `PropertyStreet`, `PropertyCity` | Split from the property address |
+| `OwnerName`, `OwnerStreet`, `OwnerCity`, `OwnerState` | Owner details, split from the owner address |
+| `Acreage`, `TaxDistrict` | Lot size and tax area |
+| `LandValue`, `BuildingValue`, `TotalValue` | Assessed values in dollars |
+| `YearBuilt`, `Bedrooms`, `FullBath`, `HalfBath` | Building details |
 
 [Back to data](../README.md)
